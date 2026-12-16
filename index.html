@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a5c3a" />
+  <title>Ponto Digital - Fortem</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark brand-logo-wrap">
+          <img src="logo.png" alt="Logo da empresa" class="brand-logo" />
+        </div>
+        <div>
+          <p class="brand-name">Ponto Digital</p>
+          <p class="brand-sub">Fortem Soluções em Tecnologia</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnSettings" aria-label="Configurações" title="Configurações">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>
+          <path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.8-3.1-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6h-3.6l-.3 2.6c-.6.2-1.2.6-1.7 1l-2.4-1-1.8 3.1L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.8 3.1 2.4-1c.5.4 1.1.8 1.7 1l.3 2.6h3.6l.3-2.6c.6-.2 1.2-.6 1.7-1l2.4 1 1.8-3.1L18.9 13c.1-.3.1-.7.1-1Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="card clock-card">
+        <p class="clock-label">Agora</p>
+        <div class="clock-time" id="clockTime">--:--:--</div>
+        <div class="clock-date" id="clockDate">---</div>
+        <div class="employee-pill" id="employeePill">
+          <span class="dot"></span>
+          <span id="employeePillName">Colaborador não configurado</span>
+        </div>
+      </section>
+
+      <section class="card status-card" id="statusCard">
+        <div class="status-icon" id="statusIcon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3a4 4 0 0 0-4 4v2.2a6 6 0 0 0-1.5 4V17a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3.8A6 6 0 0 0 16 9.2V7a4 4 0 0 0-4-4Z"/>
+            <path d="M9 19v1a3 3 0 0 0 6 0v-1"/>
+          </svg>
+        </div>
+        <div>
+          <p class="status-title" id="statusTitle">Pronto para registrar</p>
+          <p class="status-msg" id="statusMsg">Use sua digital para confirmar o ponto.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Registrar ponto</h2>
+          <span class="badge" id="bioBadge">Digital</span>
+        </div>
+        <p class="section-hint">Toque em um botão e confirme com a digital do aparelho.</p>
+        <div class="punch-grid">
+          <button class="punch-btn entrada" data-type="entrada">
+            <span class="punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4v18h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            </span>
+            <span class="punch-label">Entrada</span>
+            <span class="punch-time" id="time-entrada">--:--</span>
+          </button>
+          <button class="punch-btn saida-intervalo" data-type="saida_intervalo">
+            <span class="punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7h8M8 12h8M8 17h5"/></svg>
+            </span>
+            <span class="punch-label">Saída intervalo</span>
+            <span class="punch-time" id="time-saida_intervalo">--:--</span>
+          </button>
+          <button class="punch-btn volta-intervalo" data-type="volta_intervalo">
+            <span class="punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 10 5 6l4-4"/><path d="M5 6h8a6 6 0 1 1 0 12H9"/></svg>
+            </span>
+            <span class="punch-label">Volta intervalo</span>
+            <span class="punch-time" id="time-volta_intervalo">--:--</span>
+          </button>
+          <button class="punch-btn saida" data-type="saida">
+            <span class="punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H5v18h4"/><path d="M14 17l5-5-5-5"/><path d="M19 12H7"/></svg>
+            </span>
+            <span class="punch-label">Saída</span>
+            <span class="punch-time" id="time-saida">--:--</span>
+          </button>
+        </div>
+        <p class="bio-note" id="bioNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Registros de hoje</h2>
+          <span class="muted" id="todayCount">0 marcações</span>
+        </div>
+        <ul class="punch-list" id="todayList">
+          <li class="empty">Nenhum registro hoje.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Relatório mensal</h2>
+        </div>
+        <div class="report-controls">
+          <label class="field">
+            <span>Competência</span>
+            <input type="month" id="reportMonth" />
+          </label>
+          <div class="report-actions">
+            <button class="btn secondary" id="btnPreviewReport">Visualizar</button>
+            <button class="btn primary" id="btnPrintReport">Gerar PDF / Imprimir</button>
+          </div>
+        </div>
+        <p class="section-hint">O relatório segue o modelo da folha de ponto mensal e pode ser salvo em PDF pelo celular.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Os registros ficam salvos neste aparelho. Faça backup periódico.</p>
+    </footer>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal" id="settingsModal" aria-hidden="true">
+    <div class="modal-backdrop" id="settingsBackdrop"></div>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Configurações</h2>
+        <button class="icon-btn" id="btnCloseSettings" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Nome do colaborador</span>
+          <input type="text" id="cfgEmployee" placeholder="Nome completo" />
+        </label>
+        <label class="field">
+          <span>CPF</span>
+          <input type="text" id="cfgCpf" placeholder="000.000.000-00" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>Prestador de serviços</span>
+          <input type="text" id="cfgCompany" placeholder="Razão social" />
+        </label>
+        <label class="field">
+          <span>CNPJ</span>
+          <input type="text" id="cfgCnpj" placeholder="00.000.000/0000-00" />
+        </label>
+        <label class="field">
+          <span>Endereço</span>
+          <input type="text" id="cfgAddress" placeholder="Endereço completo" />
+        </label>
+        <div class="divider"></div>
+        <div class="setting-row">
+          <div>
+            <p class="setting-title">Digital cadastrada</p>
+            <p class="setting-desc" id="bioStatusText">Nenhuma digital cadastrada neste aparelho.</p>
+          </div>
+          <button class="btn secondary small" id="btnRegisterBio">Cadastrar digital</button>
+        </div>
+        <p class="section-hint" style="margin-top:10px;">A digital usada é a do próprio aparelho (leitor do celular). O app não armazena a imagem da digital, apenas uma confirmação segura do aparelho.</p>
+        <div class="divider"></div>
+        <div class="setting-row">
+          <div>
+            <p class="setting-title">PIN de segurança (alternativa)</p>
+            <p class="setting-desc">Usado quando a digital não estiver disponível.</p>
+          </div>
+        </div>
+        <label class="field" style="margin-top:10px;">
+          <span>Definir / alterar PIN (4 a 8 dígitos)</span>
+          <input type="password" id="cfgPin" inputmode="numeric" maxlength="8" placeholder="Deixe em branco para manter" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn primary" id="btnSaveSettings">Salvar configurações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN modal -->
+  <div class="modal" id="pinModal" aria-hidden="true">
+    <div class="modal-backdrop" id="pinBackdrop"></div>
+    <div class="modal-sheet small" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <div class="modal-head">
+        <h2 id="pinTitle">Confirmar com PIN</h2>
+        <button class="icon-btn" id="btnClosePin" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="section-hint" id="pinPrompt">Digite seu PIN para confirmar o registro.</p>
+        <label class="field">
+          <span>PIN</span>
+          <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn primary" id="btnConfirmPin">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report overlay -->
+  <div class="report-overlay" id="reportOverlay" aria-hidden="true">
+    <div class="report-overlay-bar no-print">
+      <div class="report-overlay-title">
+        <strong>Folha de ponto</strong>
+        <span id="reportOverlaySub">Visualização</span>
+      </div>
+      <div class="report-overlay-actions">
+        <button class="btn secondary small" id="btnCloseReport">Fechar</button>
+        <button class="btn primary small" id="btnPrintFromOverlay">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+    <div class="report-paper-wrap">
+      <div class="report-paper" id="reportPaper">
+        <!-- Report rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
